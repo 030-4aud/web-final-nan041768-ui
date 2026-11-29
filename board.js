@@ -21,7 +21,7 @@ const liked = loadLiked();
 
 // board.js : 상영 중 목록 불러오기(기본형)
 async function loadNowPlaying() {
-  const board = document.getElementById(".board");
+  const board = document.getElementById("board");
   setState(board, "loading", "영화 목록을 불러오는 중입니다.");
 
   try {
@@ -99,6 +99,17 @@ function renderCards(list) {
 // ====>> 로딩, 빈 결과, 오류 문구 그대로 뜸 <<====
 
 
+// gemini: 현재 파일 어디에도 sortBy 함수가 정의되어있지 않아서 getView에서 오류 발생
+// sortBy : 배열을 key 기준으로 정렬한 새 배열 반환 (desc가 true면 내림차순)
+function sortBy(list, key, desc) {
+  return list.slice().sort(function (a, b) {
+    if (a[key] < b[key]) return desc ? 1 : -1;
+    if (a[key] > b[key]) return desc ? -1 : 1;
+    return 0;
+  });
+}
+
+
 // getView : 없음 -> 검색 -> 보기 필터 -> 정렬 순서로 만든 새 배열
 function getView() {
   const Key = document.getElementById("sort").value;
@@ -112,6 +123,30 @@ function refresh() {
 
 // ==== 이벤트 : 렌더 함수 밖, 맨 아래 한 곳에서 한 번씩 ====
 document.getElementById("sort").addEventListener("change", refresh);
+
+
+
+// gemini_보드 클릭 이벤트: ♥ 버튼이면 찜 토글, 카드의 다른 곳이면 상세 페이지로 이동
+document.getElementById("board").addEventListener("click", function (e) {
+  const card = e.target.closest(".card");
+  if (!card) return;
+
+  const id = Number(card.getAttribute("data-id"));
+
+  if (e.target.classList.contains("like")) {
+    const idx = liked.indexOf(id);
+    if (idx === -1) {
+      liked.push(id);
+    } else {
+      liked.splice(idx, 1);
+    }
+    saveLiked(liked);
+    refresh();
+    return;
+  }
+
+  location.href = "detail.html?id=" + id;
+});
 
 
 /*// 카드 전체가 상세로 가는 링크(detail.html?id=영화번호).
