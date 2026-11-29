@@ -49,3 +49,27 @@
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+
+/* 기본 하트 버튼 */
+.card .like {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 1.2rem;
+  color: #adb5bd;
+  /* 찜 안 했을 때 회색 */
+  cursor: pointer;
+}
+
+/* 찜한 상태(.liked 클래스가 붙었을 때) */
+.card .like.liked {
+  color: #e03131;
+  /* 찜했을 때 빨간색 */
+}
+
+/* 평점 8.0 이상(.hot) 배지 강조 */
+.card.hot .badge {
+  background: #228be6;
+  color: #ffffff;
+}

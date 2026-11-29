@@ -40,6 +40,21 @@ async function loadNowPlaying() {
 }
 loadNowPlaying();
 
+// 1) loadNowPlaying() 바로 아래에 추가
+async function loadSearch(keyword) {
+  const board = document.getElementById("board");
+  setState(board, "loading", "검색 결과를 불러오는 중입니다.");
+
+  try {
+    const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
+    setState(board, "done", "");
+    movies = data.results.map(toMovie);
+    refresh();
+  } catch (err) {
+    setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
+  }
+}
+
 
 
 
@@ -122,11 +137,21 @@ function refresh() {
 }
 
 // ==== 이벤트 : 렌더 함수 밖, 맨 아래 한 곳에서 한 번씩 ====
+// 1. 정렬 변경
 document.getElementById("sort").addEventListener("change", refresh);
 
+// 2. 검색창 Enter 
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const keyword = e.target.value.trim();
+  if (keyword === "") {
+    loadNowPlaying();
+  } else {
+    loadSearch(keyword);
+  }
+});
 
-
-// gemini_보드 클릭 이벤트: ♥ 버튼이면 찜 토글, 카드의 다른 곳이면 상세 페이지로 이동
+// 3. 보드 클릭: ♥면 찜 토글, 아니면 상세 페이지로ㄱㄱ
 document.getElementById("board").addEventListener("click", function (e) {
   const card = e.target.closest(".card");
   if (!card) return;
@@ -148,6 +173,12 @@ document.getElementById("board").addEventListener("click", function (e) {
   location.href = "detail.html?id=" + id;
 });
 
+// 4. 찜 전부 지우기 
+document.getElementById("clearLiked").addEventListener("click", () => {
+  liked.splice(0, liked.length);
+  saveLiked(liked);
+  refresh();
+});
 
 /*// 카드 전체가 상세로 가는 링크(detail.html?id=영화번호).
 // ♥ 버튼은 이 링크 안에 넣지 말고, #3처럼 <article> 카드와 location.href로 바꾼 뒤에 넣습니다
