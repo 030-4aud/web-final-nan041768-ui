@@ -1,7 +1,20 @@
-/* 페이지: 보드(index.html)   만든 사람: 이름(GitHub 아이디)
-   맡은 기능: 필수 1 실시간 목록, 2 요청을 바꾸는 검색, 3 정렬 2가지, 5 찜과 찜 모두 지우기
-   수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+/* 페이지: 보드(index.html)   만든 사람: 민윤희 (nan041768-ui)
+
+[맡은 기능] 필수
+  1. 실시간 목록
+  2. 요청을 바꾸는 검색
+  3. 정렬 2가지
+  5. 찜과 찜 모두 지우기
+  
+  수업 밖 문법: 없음 (있으면 그 줄 위에 // 출처: 주석)
+  생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+
+// ======데이터와 찜(#3 코드에서 바꿀 곳 1, 2)======
+// 바꿀 곳 1: data.js의 movies 대신 빈 배열로 시작(TMDB 응답으로 다시 채우니까 let)
+let movies = [];
+// 바꿀 곳 2: "liked" 대신 common.js의 loadLiked, saveLiked(키 final-liked)
+const liked = loadLiked();
+
 
 // board.js : 상영 중 목록 불러오기(기본형)
 async function loadNowPlaying() {
@@ -10,44 +23,103 @@ async function loadNowPlaying() {
   try {
     const data = await fetchJSON(tmdbUrl("movie/now_playing", { region: "KR" }));
     setState(board, "done", "");
-    renderCards(data.results.map(toMovie));   // 0건이면 #3의 빈 결과 문구
+
+    // 바꿀 곳 1: 받은 영화를 #3 모양으로 바꿔 movies에 넣고 다시 그림
+    movies = data.results.map(toMovie);
+    refresh();
+
+    //renderCards(data.results.map(toMovie));   // 0건이면 #3의 빈 결과 문구
   } catch (err) {
     setState(board, "error", "목록을 불러오지 못했습니다(" + err.message + ")");
   }
 }
 loadNowPlaying();
 
+
+
 // TODO 필수 1: 이 renderCards를 #3의 renderCards로 바꾸기(평점 배지, 대체 표지, ♥ 버튼. 맨 아래 바꿔야 하는 4 곳)
-// renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
+// renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). 
+
+// #3의 renderCards로 바꿀 자리입니다
 function renderCards(list) {
-  const board = document.getElementById("board");
-  let html = "";
+  const board = document.querySelector(".board");
+  board.innerHTML = "";
   for (const m of list) {
-    // 포스터가 없으면 대체 표지(제목 첫 글자)
-    let poster = `<div class="poster-fallback">${escapeHTML(m.title[0])}</div>`;
-    if (m.poster !== null) {
-      poster = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${escapeHTML(m.title)} 포스터">`;
+    const card = document.createElement("article");
+    card.className = "card";
+    if (m.rating >= 8) {
+      card.classList.add("hot");
     }
+
+    card.setAttribute("data-type", m.type);
+    card.setAttribute("data-id", m.id);   // 바꿀 곳 3: data - title 대신
+
+    let poster = '<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${escapeHTML(m.title)} 포스터"›';
+    if (m.poster === null) {
+      card.classList.add("no-poster");
+      poster = '‹div class="poster-fallback"›${escapeHTML(m.title[0])}</div>';
+    }
+
+    let heart = "like";
+    if (liked.includes(m.id)) {   //바꿀 곳 3: 제목 대신 id
+      heart = "like liked";
+    }
+
+
+
     // 평가가 하나도 없는 영화(평점 0)는 숫자 대신 "평점 없음"
     let rating = "평점 없음";
     if (m.rating > 0) {
       rating = m.rating.toFixed(1);
     }
-    // 카드 전체가 상세로 가는 링크(detail.html?id=영화번호).
-    // ♥ 버튼은 이 링크 안에 넣지 말고, #3처럼 <article> 카드와 location.href로 바꾼 뒤에 넣습니다
-    html += `
-      <a class="card" href="detail.html?id=${m.id}">
-        ${poster}
-        <span class="badge">${rating}</span>
-        <h2>${escapeHTML(m.title)}</h2>
+    card.innerHTML = `
+      ${poster}
+      <span class="badge">${m.rating}</span>
+      <div class="info">
+        <h3>${escapeHTML(m.title)}</h3>
         <p class="year">${m.year || "개봉일 미정"}</p>
-      </a>`;
+        <button class="${heart}" type="button">♥</button>
+      </div>`;
+    board.appendChild(card);
   }
-  board.innerHTML = html;
+  document.getElementById("count").textContent = list.length + "편";
+  document.getElementById("likeCount").textContent = liked.length;
+
   if (list.length === 0) {
     setState(board, "empty", "조건에 맞는 영화가 없습니다.");
   }
 }
+
+
+// ====>> 로딩, 빈 결과, 오류 문구 그대로 뜸 <<====
+
+
+// getView : 없음 -> 검색 -> 보기 필터 -> 정렬 순서로 만든 새 배열
+function getView() {
+  const Key = document.getElementById("sort").value;
+  return sortBy(movies, Key, Key !== "title");    // 정렬
+}
+
+// refresh : 없음 -> 지금 조건으로 다시 그리기(반환값 없음)
+function refresh(){
+  renderCards(getView());
+}
+
+// ==== 이벤트 : 렌더 함수 밖, 맨 아래 한 곳에서 한 번씩 ====
+document.getElementById("sort").addEventListener("change", refresh);
+
+/*// 카드 전체가 상세로 가는 링크(detail.html?id=영화번호).
+// ♥ 버튼은 이 링크 안에 넣지 말고, #3처럼 <article> 카드와 location.href로 바꾼 뒤에 넣습니다
+html += `
+    <a class="card" href="detail.html?id=${m.id}">
+      ${poster}
+      <span class="badge">${rating}</span>
+      <h2>${escapeHTML(m.title)}</h2>
+      <p class="year">${m.year || "개봉일 미정"}</p>
+    </a>`;
+}
+board.innerHTML = html;
+}*/
 
 // TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
 // TODO 필수 3: #2의 sortBy와 #3의 getView로 정렬 2가지 이상(검색 결과에도 적용)
