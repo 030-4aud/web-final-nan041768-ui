@@ -6,9 +6,11 @@ const countText = document.getElementById("countText");
 const clearLikesBtn = document.getElementById("clearLikesBtn");
 const cardGrid = document.getElementById("cardGrid");
 
+
 // 2. 상태 관리 (현재 화면의 이미지 목록 & 찜한 이미지 ID 저장)
 let currentImages = [];
 let likedIds = JSON.parse(localStorage.getItem("plusone_likes")) || [];
+
 
 // 3. Pixabay API로 이미지 불러오기
 async function fetchImages(keyword) {
