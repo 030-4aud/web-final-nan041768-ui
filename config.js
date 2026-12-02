@@ -3,7 +3,7 @@
 // TODO 플러스원: pages/README.md 3절대로 pages/내아이디/ 폴더를 만들고 빈 틀 5개(keys.js 포함)로 내 플러스원 페이지 만들기
 
 const CONFIG = {
-  SITE_NAME: "RE:PLAY",   // 공용 헤더의 서비스 이름
+  SITE_NAME: "nan041768-ui",   // 공용 헤더의 서비스 이름
   MY_ID: "nan041768-ui",                    // 내 GitHub 아이디(소문자). 내 플러스원 메뉴가 pages/MY_ID/ 로 감
   PAGES: [
     { id: "sso1126", name: "RE:PLAY" },
