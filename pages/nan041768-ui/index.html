@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>플러스원 - 과몰입보드</title>
+   <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+   <!-- 상단 네비게이션 -->
+   <header class="header">
+      <div class="header-inner">
+         <a href="../../index.html" class="logo">과몰입보드</a>
+         <nav class="nav">
+            <a href="../../index.html">보드</a>
+            <a href="../../boxoffice.html">박스오피스</a>
+            <a href="./index.html" class="active">플러스원</a>
+            <a href="../../pages.html">동료페이지</a>
+         </nav>
+      </div>
+   </header>
+
+   <main class="container">
+      <!-- 검색, 추천 태그 영역 -->
+      <section class="search-section">
+         <form class="search-form" id="searchForm">
+            <div class="search-input-wrap">
+               <span class="search-icon"></span>
+               <input type="text" id="searchInput" placeholder="Search Keyword" autocomplete="off" />
+            </div>
+            <button type="submit" class="search-btn">검색</button>
+         </form>
+
+         <div class="tag-list" id="tagList">
+            <button type="button" class="tag-btn">#밤하늘</button>
+            <button type="button" class="tag-btn">#우주</button>
+            <button type="button" class="tag-btn">#네온</button>
+         </div>
+      </section>
+
+      <!-- 3 이미지 카드 영역 -->
+      <section class="card-grid" id="cardGrid">
+         <!-- 샘플 카드 1 (나중에 app.js로 생성할 영역) -->
+         <article class="card">
+            <div class="card-img-box">
+               <img src="https://via.placeholder.com/400x300" alt="샘플 이미지" />
+            </div>
+            <div class="card-info">
+               <div class="card-top-row">
+                  <span class="card-keyword">[ 밤하늘 ]</span>
+                  <a href="#" class="origin-btn" target="_blank">원본보기</a>
+               </div>
+               <button type="button" class="like-btn">좋아요 ♥</button>
+               <p class="card-date">게시일 2026.00.00</p>
+            </div>
+         </article>
+
+         <!-- 샘플 카드 2 -->
+         <article class="card">
+            <div class="card-img-box">
+               <img src="https://via.placeholder.com/400x300" alt="샘플 이미지" />
+            </div>
+            <div class="card-info">
+               <div class="card-top-row">
+                  <span class="card-keyword">[ 우주 ]</span>
+                  <a href="#" class="origin-btn" target="_blank">원본보기</a>
+               </div>
+               <button type="button" class="like-btn">좋아요 ♥</button>
+               <p class="card-date">게시일 2026.00.00</p>
+            </div>
+         </article>
+
+         <!-- 샘플 카드 3 -->
+         <article class="card">
+            <div class="card-img-box">
+               <img src="https://via.placeholder.com/400x300" alt="샘플 이미지" />
+            </div>
+            <div class="card-info">
+               <div class="card-top-row">
+                  <span class="card-keyword">[ 네온 ]</span>
+                  <a href="#" class="origin-btn" target="_blank">원본보기</a>
+               </div>
+               <button type="button" class="like-btn">좋아요 ♥</button>
+               <p class="card-date">게시일 2026.00.00</p>
+            </div>
+         </article>
+      </section>
+   </main>
+
+   <script src="keys.js"></script>
+   <script src="app.js"></script>
+</body>
+
+</html>
