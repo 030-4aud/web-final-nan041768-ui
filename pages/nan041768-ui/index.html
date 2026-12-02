@@ -26,7 +26,7 @@
    <main class="container">
       <h1 class="page-title">분위기 보드</h1>
 
-      <!-- 검색 및 태그 영역 (메인 보드처럼 좌측 정렬) -->
+      <!-- 검색, 태그 영역 (메인 보드처럼 좌측 정렬) -->
       <section class="controls">
          <form class="search-form" id="searchForm">
             <input type="text" id="searchInput" placeholder="분위기 키워드 검색 후 Enter" autocomplete="off" />
@@ -40,11 +40,12 @@
          </div>
       </section>
 
-      <!-- 개수 표시 및 찜 초기화 -->
+      <!-- 개수 표시, 찜 초기화 -->
       <div class="status-bar">
          <p class="count-text" id="countText">3장, 찜 1장</p>
          <button type="button" class="btn-outline" id="clearLikesBtn">찜 모두 지우기</button>
       </div>
+
 
       <!-- 카드 보드 그리드 -->
       <section class="card-grid" id="cardGrid">
@@ -57,20 +58,20 @@
             <div class="card-body">
                <h2 class="card-keyword">밤하늘</h2>
                <p class="card-date">2026.00.00</p>
-               <button type="button" class="like-btn" aria-label="찜하기">♥</button>
+               <button type="button" class="like-btn">♥</button>
             </div>
          </article>
 
          <!-- 찜(좋아요) 선택된 상태 예시: liked 클래스 추가 -->
-         <article class="card liked">
-            <div class="card-thumb">
+         <article class="card liked"> <!-- 모든 카드 공통 기본 디자인 & 찜 상태 디자인 동시 적용 -->
+            <div class="card-thumb"> <!--사진&'원본보기' 배지를 감싸는 이미지 전용 박스-->
                <img src="https://via.placeholder.com/400x300" alt="우주 이미지" />
-               <a href="#" class="origin-badge" target="_blank">원본보기</a>
+               <a href="이동링크" class="origin-badge" target="_blank">원본보기</a> <!--새 탭에서 열기 _blank-->
             </div>
             <div class="card-body">
                <h2 class="card-keyword">우주</h2>
                <p class="card-date">2026.00.00</p>
-               <button type="button" class="like-btn" aria-label="찜하기">♥</button>
+               <button type="button" class="like-btn">♥</button>
             </div>
          </article>
 
@@ -78,12 +79,12 @@
          <article class="card">
             <div class="card-thumb">
                <img src="https://via.placeholder.com/400x300" alt="네온 이미지" />
-               <a href="#" class="origin-badge" target="_blank">원본보기</a>
+               <a href="이동링크" class="origin-badge" target="_blank">원본보기</a>
             </div>
             <div class="card-body">
                <h2 class="card-keyword">네온</h2>
                <p class="card-date">2026.00.00</p>
-               <button type="button" class="like-btn" aria-label="찜하기">♥</button>
+               <button type="button" class="like-btn">♥</button>
             </div>
          </article>
       </section>

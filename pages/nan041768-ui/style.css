@@ -117,28 +117,29 @@ body {
    flex-wrap: wrap;
 }
 
+/* #해시태그 버튼 -> 모양 설정 */
 .tag-btn {
-   padding: 5px 10px;
-   font-size: 0.8rem;
+   padding: 5px 10px; /* 글자 주변 안쪽 여백 - 위아래=5, 좌우=19*/
+   font-size: 0.8rem; 
    color: #4b5563;
    background-color: #ffffff;
-   border: 1px solid #d1d5db;
-   border-radius: 999px;
-   cursor: pointer;
+   border: 2px solid #d1d5db; /* 테두리 */
+   border-radius: 999px; /* 모서리 둥글게 최대 */
+   cursor: pointer; /* 마우스 커서 -> 손가락 모양 */
 }
 
 .tag-btn:hover {
-   border-color: #2563eb;
-   color: #2563eb;
+   border-color: #477ff8; /* 테두리 색 */
+   color: #0f48c3; /* 글자 색 */
+   background-color: #ebf4ff;
 }
 
-/* 상태 바 (개수 + 찜 모두 지우기) */
+/* 상태 바 (개수표시(3장, 찜 1장) + 찜 모두 지우기) */
 .status-bar {
    display: flex;
-   flex-direction: column;
-   align-items: flex-start;
+   align-items: center; /*글자&버튼 세로 중앙선 맞춤*/
    gap: 10px;
-   margin-bottom: 16px;
+   margin-bottom: 16px; /*상태바 -> 아래 카드 사이 여백*/
 }
 
 .count-text {
@@ -150,8 +151,9 @@ body {
 .card-grid {
    display: grid;
    /* 가로형 이미지 기준 4열 (메인 보드처럼 6열로 촘촘하게 보려면 4를 6으로 변경) */
-   grid-template-columns: repeat(4, 1fr);
-   gap: 16px;
+   grid-template-columns: repeat(6, 1fr); 
+   /* 한 줄에 같은 넓이 칸 6번 반복, 1fr은 비율 단위 */
+   gap: 16px; /*카드 사이 간격*/
 }
 
 /* 개별 카드 */
@@ -193,9 +195,9 @@ body {
 
 /* 우측 상단 원본보기 배지 (메인 보드 평점 배지 위치 활용) */
 .origin-badge {
-   position: absolute;
+   position: absolute; /* (.card-thumb 움직일때 기준 상자)기준점 안에서 자유롭게 배치 */
    top: 8px;
-   right: 8px;
+   right: 4px;
    padding: 3px 8px;
    font-size: 0.72rem;
    font-weight: 600;
@@ -205,11 +207,12 @@ body {
    text-decoration: none;
 }
 
+/* 원본보기 배지에 마우스 올리면 배경 파란색으로*/
 .origin-badge:hover {
    background-color: #2563eb;
 }
 
-/* 카드 하단 텍스트 영역 */
+/* 카드 하단 텍스트 */
 .card-body {
    padding: 12px 14px 14px;
    display: flex;
@@ -217,6 +220,7 @@ body {
    flex: 1;
 }
 
+/*  키워드 볼드*/
 .card-keyword {
    font-size: 0.95rem;
    font-weight: 700;
