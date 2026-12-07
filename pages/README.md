@@ -25,8 +25,8 @@
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
 |---|---|---|
-| 1 TMDB 실시간 목록 | | |
-| 2 요청을 바꾸는 검색 | | |
+| 1 TMDB 실시간 목록 | 완성 | 접속 |
+| 2 요청을 바꾸는 검색 | 완성 | 요청 별 검색 |
 | 3 정렬 2가지 | | |
 | 4 상세 두 번째 호출(목록에 없던 정보 2개) | | |
 | 5 찜과 찜 모두 지우기 | | |
@@ -35,17 +35,21 @@
 | 도전 과제(했다면 이름) | | |
 
 ## 주고받은 페이지
-보낸 PR(아웃바운드: 내 플러스원을 받아 간 사람)
+### 보낸 PR(아웃바운드: 내 플러스원을 받아 간 사람)
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| sso1126 | https://github.com/sso1126/web-final/pulls |
+| nazign | https://github.com/nazign/web-final/pulls |
+| hwakiki | https://github.com/hwakiki/web-final/pulls |
+| kimkisongasd7-droid | https://github.com/kimkisongasd7-droid/web-final/pulls |
 
-받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
+### 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| nazign | 날씨네(Nal-cine) |  |
+
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :

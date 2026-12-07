@@ -8,6 +8,8 @@ const CONFIG = {
   PAGES: [
     { id: "sso1126", name: "RE:PLAY" },
     {id: "nazign", name: "날씨네(Nal-cine)"}
+    { id: "kimkisongasd7-droid", name: "애니북 아카이브" },
+    { id: "iyun31013-crypto", name: "BOX:Best" }
   ]
     // { id: "kim123", name: "원작 소설 찾기" }
 };
